@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react'
 import { Activity, ArrowRight, BusFront, CircleOff, UsersRound, UserRoundCheck, Zap } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import StatCard from '../components/StatCard'
@@ -9,6 +10,10 @@ export default function Dashboard() {
   const { buses, setSelectedBusId } = useBuses()
   const { drivers } = useDrivers()
   const { routes } = useRoutes()
+  useLayoutEffect(() => {
+    setSelectedBusId(null)
+  }, [setSelectedBusId])
+
   return (
     <div className="dashboard-page">
       <div className="stats-grid">
